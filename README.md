@@ -27,8 +27,8 @@ Then open **http://127.0.0.1:5000** in your browser.
 | Role    | Username  | Password  |
 |---------|-----------|-----------|
 | Admin   | admin     | admin123  |
-| Staff   | staffjoy  | staff123  |
-| Trekker | rahul     | trek123   |
+| Staff   | steph     | staff123  |
+| Trekker | rahini    | trek123   |
 
 Try registering a brand-new trekker or staff account too — staff accounts
 need Admin approval (log in as `admin` and go to **Staff** to approve them)
@@ -79,11 +79,8 @@ for future use).
 - A trekker can't book a full or non-`Open` trek.
 - Cancelling a booking frees up a slot again.
 
-## Notes / possible extensions
+## Notes 
 
-- Passwords are hashed with Werkzeug's `generate_password_hash` — never
+- Passwords are hashed with Werkzeug's `generate_password_hash`, never
   stored in plain text.
-- This is intentionally kept simple (one `app.py`, no blueprints, no JS
-  frameworks) so it's easy to read end-to-end. If you want to extend it:
-  reviews/ratings, email notifications, a real payment flow, or pagination
-  on the admin tables would all be natural next steps.
+- 
