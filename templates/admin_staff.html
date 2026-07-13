@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Manage Trek Staff</h2>
+
+<form method="GET" class="row g-2 mb-4">
+  <div class="col-md-6">
+    <input type="text" name="q" class="form-control" placeholder="Search staff by username..." value="{{ search }}">
+  </div>
+  <div class="col-md-2">
+    <button type="submit" class="btn btn-outline-success w-100">Search</button>
+  </div>
+</form>
+
+<div class="table-responsive">
+  <table class="table table-bordered bg-white align-middle">
+    <thead class="table-success">
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Contact</th>
+        <th>Approval Status</th>
+        <th>Account Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for staff in staff_members %}
+      <tr>
+        <td>{{ staff.id }}</td>
+        <td>{{ staff.username }}</td>
+        <td>{{ staff.contact or '—' }}</td>
+        <td>
+          {% if staff.is_approved %}
+            <span class="badge bg-success">Approved</span>
+          {% else %}
+            <span class="badge bg-warning text-dark">Pending Approval</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if staff.is_blacklisted %}
+            <span class="badge bg-danger">Blacklisted</span>
+          {% else %}
+            <span class="badge bg-success">Active</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if not staff.is_approved %}
+          <form method="POST" action="{{ url_for('admin_staff_approve', user_id=staff.id) }}" class="d-inline">
+            <button type="submit" class="btn btn-sm btn-success">Approve</button>
+          </form>
+          {% endif %}
+          <form method="POST" action="{{ url_for('admin_user_blacklist', user_id=staff.id) }}" class="d-inline">
+            {% if staff.is_blacklisted %}
+              <button type="submit" class="btn btn-sm btn-outline-success">Reactivate</button>
+            {% else %}
+              <button type="submit" class="btn btn-sm btn-outline-danger">Blacklist</button>
+            {% endif %}
+          </form>
+          <form method="POST" action="{{ url_for('admin_staff_remove', user_id=staff.id) }}" class="d-inline"
+                onsubmit="return confirm('Remove this staff member?');">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" class="text-center text-muted">No staff found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

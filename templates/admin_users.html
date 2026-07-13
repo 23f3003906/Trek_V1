@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Manage Trekkers</h2>
+
+<form method="GET" class="row g-2 mb-4">
+  <div class="col-md-6">
+    <input type="text" name="q" class="form-control" placeholder="Search users by username..." value="{{ search }}">
+  </div>
+  <div class="col-md-2">
+    <button type="submit" class="btn btn-outline-success w-100">Search</button>
+  </div>
+</form>
+
+<div class="table-responsive">
+  <table class="table table-bordered bg-white align-middle">
+    <thead class="table-success">
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Contact</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+      <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.contact or '—' }}</td>
+        <td>
+          {% if user.is_blacklisted %}
+            <span class="badge bg-danger">Blacklisted</span>
+          {% else %}
+            <span class="badge bg-success">Active</span>
+          {% endif %}
+        </td>
+        <td>
+          <form method="POST" action="{{ url_for('admin_user_blacklist', user_id=user.id) }}" class="d-inline">
+            {% if user.is_blacklisted %}
+              <button type="submit" class="btn btn-sm btn-outline-success">Reactivate</button>
+            {% else %}
+              <button type="submit" class="btn btn-sm btn-outline-danger">Blacklist</button>
+            {% endif %}
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="text-center text-muted">No users found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

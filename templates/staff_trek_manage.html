@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Manage: {{ trek.name }}</h2>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h5 class="card-title">Trek Details</h5>
+    <form method="POST" class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Total Slots</label>
+        <input type="number" name="slots" min="0" class="form-control" value="{{ trek.total_slots }}" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Status</label>
+        <select name="status" class="form-select">
+          {% for st in ['Open', 'Closed', 'Ongoing', 'Completed'] %}
+            <option value="{{ st }}" {% if trek.status == st %}selected{% endif %}>{{ st }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4 d-flex align-items-end">
+        <button type="submit" class="btn btn-success w-100">Update Trek</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<h5>Registered Trekkers ({{ participants | length }})</h5>
+<div class="table-responsive">
+  <table class="table table-bordered bg-white align-middle">
+    <thead class="table-success">
+      <tr>
+        <th>Username</th>
+        <th>Contact</th>
+        <th>Booking Date</th>
+        <th>Booking Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for booking in participants %}
+      <tr>
+        <td>{{ booking.user.username }}</td>
+        <td>{{ booking.user.contact or '—' }}</td>
+        <td>{{ booking.booking_date.strftime('%d %b %Y') }}</td>
+        <td>
+          {% if booking.booking_status == 'Booked' %}
+            <span class="badge bg-primary">Booked</span>
+          {% else %}
+            <span class="badge bg-success">Completed</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="text-center text-muted">No trekkers registered yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

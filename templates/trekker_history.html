@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">My Bookings & Trekking History</h2>
+
+<div class="table-responsive">
+  <table class="table table-bordered bg-white align-middle">
+    <thead class="table-success">
+      <tr>
+        <th>Trek</th>
+        <th>Booking Date</th>
+        <th>Trek Status</th>
+        <th>Booking Status</th>
+        <th>Payment Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for booking in bookings %}
+      <tr>
+        <td>{{ booking.trek.name }}</td>
+        <td>{{ booking.booking_date.strftime('%d %b %Y') }}</td>
+        <td><span class="badge bg-secondary">{{ booking.trek.status }}</span></td>
+        <td>
+          {% if booking.booking_status == 'Booked' %}
+            <span class="badge bg-primary">Booked</span>
+          {% elif booking.booking_status == 'Cancelled' %}
+            <span class="badge bg-danger">Cancelled</span>
+          {% else %}
+            <span class="badge bg-success">Completed</span>
+          {% endif %}
+        </td>
+        <td><span class="badge bg-secondary">{{ booking.payment_status }}</span></td>
+        <td>
+          {% if booking.booking_status == 'Booked' %}
+          <form method="POST" action="{{ url_for('trekker_cancel', booking_id=booking.id) }}"
+                onsubmit="return confirm('Cancel this booking?');">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+          </form>
+          {% else %}
+          —
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" class="text-center text-muted">You haven't booked any treks yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

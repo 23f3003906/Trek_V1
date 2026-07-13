@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">All Bookings</h2>
+
+<div class="table-responsive">
+  <table class="table table-bordered bg-white align-middle">
+    <thead class="table-success">
+      <tr>
+        <th>Booking ID</th>
+        <th>Trekker</th>
+        <th>Trek</th>
+        <th>Booking Date</th>
+        <th>Booking Status</th>
+        <th>Payment Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for booking in bookings %}
+      <tr>
+        <td>{{ booking.id }}</td>
+        <td>{{ booking.user.username }}</td>
+        <td>{{ booking.trek.name }}</td>
+        <td>{{ booking.booking_date.strftime('%d %b %Y') }}</td>
+        <td>
+          {% if booking.booking_status == 'Booked' %}
+            <span class="badge bg-primary">Booked</span>
+          {% elif booking.booking_status == 'Cancelled' %}
+            <span class="badge bg-danger">Cancelled</span>
+          {% else %}
+            <span class="badge bg-success">Completed</span>
+          {% endif %}
+        </td>
+        <td><span class="badge bg-secondary">{{ booking.payment_status }}</span></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" class="text-center text-muted">No bookings yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
