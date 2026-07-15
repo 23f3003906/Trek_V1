@@ -8,7 +8,7 @@ Built for the App Dev I "Trekking Management Application" project.
 ```bash
 # 1. (recommended) create a virtual environment
 python -m venv venv
-source venv/bin/activate        # on Windows: venv\Scripts\activate
+venv\Scripts\activate
 
 # 2. install dependencies
 pip install -r requirements.txt
@@ -83,4 +83,4 @@ for future use).
 
 - Passwords are hashed with Werkzeug's `generate_password_hash`, never
   stored in plain text.
-- 
+
